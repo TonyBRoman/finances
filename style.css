@@ -1,0 +1,282 @@
+/* === FUENTE Y RESETEO === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* === LAYOUT PRINCIPAL === */
+main {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+header { 
+    padding: 3rem;
+    background:linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+}
+
+header h1 {
+    color: white;
+}
+
+/* === PANEL IZQUIERDO === */
+.left-panel {
+  flex: 3;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.left-panel:hover {
+  transform: translateY(-2px);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1e3a8a;
+  font-size: 1.8rem;
+}
+
+/* === FORMULARIO === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: #444;
+}
+
+input, button, select {
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+  outline: none;
+}
+
+/* === BOTÓN CALCULAR === */
+.calculate-btn {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.calculate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37,99,235,0.3);
+}
+
+/* === RESULTADOS === */
+#results, #result {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.card { 
+  border-left: 6px solid #2563eb;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 12px 0;
+  background: #f9fafb;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.card h3 { 
+  margin-top: 0;
+  color: #1e3a8a;
+}
+
+/* === PANEL DERECHO (historial) === */
+#history {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 20px 20px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+#clear-history {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+#clear-history:hover {
+  background: #dc2626;
+}
+
+#history-content {
+  padding: 12px;
+}
+
+/* Tarjetas del historial */
+#history-content .card {
+  border-left: 5px solid #2563eb;
+  margin: 10px 0;
+  padding: 12px;
+  cursor: pointer;
+  background: #f8fafc;
+  max-height: 60px;
+  overflow: hidden;
+  transition: max-height 0.4s ease, background 0.3s ease;
+}
+
+#history-content .card.expanded {
+  max-height: 250px;
+  background: #eef3ff;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    max-width: 95%;
+    margin: 10px auto;
+    padding: 10px;
+  }
+
+  .left-panel, #history {
+    border-radius: 15px;
+    padding: 20px;
+  }
+
+  .history-header {
+    border-radius: 15px 15px 0 0;
+  }
+
+  form input, form select, form button {
+    font-size: 1rem;
+  }
+
+  #history-content {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  #history-content .card {
+    min-width: 250px;
+    flex: 0 0 auto;
+  }
+}
+
+/* Animación fade-in */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Contenedor en fila */
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 10rem; /* 🖥️ gap en PC */
+}
+
+/* Input de color con estilo */
+.form-row .form-group input[type="color"] {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: none;
+  border-radius: 8px; /* redondeado */
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto hover en desktop */
+.form-row .form-group input[type="color"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* 🔹 Ajustes SOLO en móvil */
+@media (max-width: 768px) {
+  .form-row {
+    gap: 0.75rem; /* 📱 gap más chico en móvil */
+  }
+
+  .form-row .form-group input[type="text"] {
+    width: 140px; /* más pequeño */
+  }
+
+  .form-row .form-group input[type="color"] {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+  }
+}
+
+
